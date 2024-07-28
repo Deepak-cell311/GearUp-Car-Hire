@@ -134,7 +134,7 @@ function BookCar() {
     };
   
     try {
-      const response = await axios.post('http://localhost:5000/api/user/booking', finalBookingData);
+      const response = await axios.post('https://gearup-car-hire.onrender.com/api/user/booking', finalBookingData);
       console.log('Booking saved:', response.data);
       setModal(!modal);
       const doneMsg = document.querySelector(".booking-done");

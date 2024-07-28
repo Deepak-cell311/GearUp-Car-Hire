@@ -11,7 +11,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
 
 const corsOption = {
-  origin: "https://gear-up-car-hire.vercel.app/",
+  origin: "https://gear-up-car-hire.vercel.app",
   methods: "GET, POST, PUT, DELETE, HEAD, PATCH",
   credentials: true,
 };

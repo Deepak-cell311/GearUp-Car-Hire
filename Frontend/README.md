@@ -1,4 +1,4 @@
-<div align='center'><img style="width:30%" src='https://gear-up-car-hire.vercel.app/static/media/logo2.257d799d4599dd082de1.png'/></div>
+![gear-up-car-hire vercel app_ (1)](https://github.com/user-attachments/assets/1a140423-9b29-453f-b9ff-a1ae16168fcd)<div align='center'><img style="width:30%" src='https://gear-up-car-hire.vercel.app/static/media/logo2.257d799d4599dd082de1.png'/></div>
 
 <h2>About the project</h2>
 
@@ -18,8 +18,9 @@
 <h3 align='center'>Home Page 🏡</h3>
 
 <div align='center'>
-![Uploading gear-up-car-hire.vercel.app_ (1).png…]()
+![gear-up-car-hire vercel app_ (1)](https://github.com/user-attachments/assets/0828faa1-f035-4a6c-bc58-bfcc50d09527)
 
 <!-- <img src='https://user-images.githubusercontent.com/105128267/218077675-f50ac9ae-8d2c-4196-aed8-f4490e142960.png'/> -->
+
 
 </div>

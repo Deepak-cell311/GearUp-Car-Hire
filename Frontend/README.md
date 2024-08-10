@@ -1,4 +1,4 @@
-<div align='center'><img style="width:30%" src='[https://user-images.githubusercontent.com/105128267/218077760-5694a4ac-4e37-4de7-b31f-268ccd27400a.png](https://gear-up-car-hire.vercel.app/static/media/logo2.257d799d4599dd082de1.png)'/></div>
+<div align='center'><img style="width:30%" src='https://gear-up-car-hire.vercel.app/static/media/logo2.257d799d4599dd082de1.png'/></div>
 
 <h2>About the project</h2>
 

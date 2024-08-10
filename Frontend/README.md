@@ -1,4 +1,4 @@
-![gear-up-car-hire vercel app_ (1)](https://github.com/user-attachments/assets/1a140423-9b29-453f-b9ff-a1ae16168fcd)<div align='center'><img style="width:30%" src='https://gear-up-car-hire.vercel.app/static/media/logo2.257d799d4599dd082de1.png'/></div>
+<div align='center'><img style="width:30%" src='https://gear-up-car-hire.vercel.app/static/media/logo2.257d799d4599dd082de1.png'/></div>
 
 <h2>About the project</h2>
 

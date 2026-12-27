@@ -10,11 +10,13 @@ import { IconMapPinFilled } from "@tabler/icons-react";
 import { IconCalendarEvent } from "@tabler/icons-react";
 import { useAuth } from "../context/authContext";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import { api, bearer } from "../api";
+import toast from "react-hot-toast";
+import BookingHistory from "./BookingHistory";
 
 function BookCar() {
   const navigate = useNavigate();
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, token, logout } = useAuth();
   const [modal, setModal] = useState(false); //  class - active-modal
 
   // booking car
@@ -37,6 +39,8 @@ function BookCar() {
   
 
   const [bookingData, setBookingData] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [historyRevision, setHistoryRevision] = useState(0);
   // taking value of modal inputs
 
   
@@ -87,7 +91,9 @@ function BookCar() {
     } else if (!isLoggedIn) {
       navigate('/signin');
     }
-    else {
+    else if (+new Date(pickTime) < Date.now() || +new Date(dropTime) <= +new Date(pickTime)) {
+      toast.error("Choose a future pickup and a later drop-off");
+    } else {
       setModal(!modal);
       const modalDiv = document.querySelector(".booking-modal");
       modalDiv.scroll(0, 0);
@@ -116,10 +122,9 @@ function BookCar() {
   const confirmBooking = async (e) => {
     e.preventDefault();
     
-    if (!bookingData) {
-      console.error("Booking data is missing");
-      return;
-    }
+    if (!bookingData || submitting) return;
+    if (!isLoggedIn) { navigate("/signin"); return; }
+    setSubmitting(true);
   
     const finalBookingData = {
       ...bookingData,
@@ -134,16 +139,17 @@ function BookCar() {
     };
   
     try {
-      const response = await axios.post('https://gearup-car-hire.onrender.com/api/user/booking', finalBookingData);
-      console.log('Booking saved:', response.data);
-      setModal(!modal);
+      await api.post("/api/user/booking", finalBookingData, bearer(token));
+      setModal(false);
+      setHistoryRevision(value => value + 1);
       const doneMsg = document.querySelector(".booking-done");
       doneMsg.style.display = "flex";
-      // Clear form fields here if needed
+      setName(""); setLastName(""); setPhone(""); setAge("");
+      setEmail(""); setAddress(""); setCity(""); setZipCode("");
     } catch (error) {
-      console.error('Error saving booking:', error);
-      // Handle error (show error message to user)
-    }
+      if (error.response?.status === 401) { logout(); setModal(false); navigate("/signin"); }
+      else toast.error(error.response?.data?.message || "Could not save booking request");
+    } finally { setSubmitting(false); }
   };
 
   // taking value of booking inputs
@@ -218,9 +224,9 @@ function BookCar() {
               </p>
 
               <p className="booking-done">
-                Your car is booked ready for ride.{" "}
+                Demo booking request saved. No vehicle was reserved.{" "}
                 <IconX width={20} height={20} onClick={hideMessage} />
-              </p>~
+              </p>
 
               <form className="box-form">
                 <div className="box-form__car-type">
@@ -229,7 +235,7 @@ function BookCar() {
                     Type <b>*</b>
                   </label>
                   <select value={carType} onChange={handleCar}>
-                    <option>Select your car type</option>
+                    <option value="">Select your car type</option>
                     <option value="Audi A1 S-Line">Audi A1 S-Line</option>
                     <option value="VW Golf 6">VW Golf 6</option>
                     <option value="Toyota Camry">Toyota Camry</option>
@@ -247,7 +253,7 @@ function BookCar() {
                     <b>*</b>
                   </label>
                   <select value={pickUp} onChange={handlePick}>
-                    <option>Select pick up location</option>
+                    <option value="">Select pick up location</option>
                     <option>Mumbai</option>
                     <option>Gujrat</option>
                     <option>Uttar Pradesh</option>
@@ -265,7 +271,7 @@ function BookCar() {
                     <b>*</b>
                   </label>
                   <select value={dropOff} onChange={handleDrop}>
-                    <option>Select drop off location</option>
+                    <option value="">Select drop off location</option>
                     <option>Mumbai</option>
                     <option>Gujrat</option>
                     <option>Uttar Pradesh</option>
@@ -312,23 +318,23 @@ function BookCar() {
         </div>
       </section>
 
+      {isLoggedIn && <BookingHistory key={token} token={token} revision={historyRevision} />}
+
       {/* modal ------------------------------------ */}
 
       <div className={`booking-modal ${modal ? "active-modal" : ""}`}>
         {/* title */}
         <div className="booking-modal__title">
-          <h2>Complete Reservation</h2>
+          <h2>Complete Demo Request</h2>
           <IconX onClick={openModal} />
         </div>
         {/* message */}
         <div className="booking-modal__message">
           <h4>
-            <IconInfoCircleFilled /> Upon completing this reservation enquiry,
-            you will receive:
+            <IconInfoCircleFilled /> This is a fictional booking demo.
           </h4>
           <p>
-            Your rental voucher to produce on arrival at the rental desk and a
-            toll-free customer support number.
+            Use synthetic information only. Requests are saved to your account; no vehicle, voucher, email or payment is issued.
           </p>
         </div>
         {/* car info */}
@@ -509,7 +515,7 @@ function BookCar() {
             </span>
 
             <div className="reserve-button">
-              <button onClick={confirmBooking}>Reserve Now</button>
+              <button onClick={confirmBooking} disabled={submitting}>{submitting ? "Saving..." : "Save demo request"}</button>
             </div>
           </form>
         </div>

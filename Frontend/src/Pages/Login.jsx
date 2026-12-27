@@ -2,7 +2,7 @@ import { IconMail, IconMailOpened, IconPhone } from "@tabler/icons-react";
 import Footer from "../components/Footer";
 import HeroPages from "../components/HeroPages";
 import { IconLocation } from "@tabler/icons-react";
-import axios from "axios"
+import { api } from "../api";
 import { useState } from "react";
 import toast from 'react-hot-toast'
 import { useAuth } from "../context/authContext";
@@ -19,18 +19,14 @@ function Signin() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post("https://gearup-car-hire.onrender.com/api/user/signin", {
+      const response = await api.post("/api/user/signin", {
         email, password
       })
-      console.log(response)
-      toast.success("login Sucessfully")
-      navigate("/")
-
-      const token = 'your-auth-token';
-      login(token);
+      login(response.data.token);
+      toast.success("Signed in successfully");
+      navigate("/");
       
     } catch (error) {
-      console.error(error);
       toast.error("Invalid Credentials");
     }
   };

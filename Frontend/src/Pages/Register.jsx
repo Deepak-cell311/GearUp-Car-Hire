@@ -3,7 +3,7 @@ import Footer from "../components/Footer";
 import HeroPages from "../components/HeroPages";
 import { IconLocation } from "@tabler/icons-react";
 import { useState } from "react";
-import axios from "axios";
+import { api } from "../api";
 import toast from 'react-hot-toast';
 import { useNavigate } from "react-router-dom";
 
@@ -34,16 +34,15 @@ function Register() {
     setIsLoading(true);
 
     try {
-      const response = await axios.post("https://gearup-car-hire.onrender.com/api/user/register", {
+      const response = await api.post("/api/user/register", {
         username,
         email,
         password
       });
       if (response.data) {
         toast.success("Registration successful!");
-        // navigate('/signin')
+        navigate('/signin');
       }
-      console.log(response.data);
 
     } catch (err) {
       if (err.response) {
